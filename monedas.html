@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cotizacion de Monedas</title>
-<link rel="icon" href="sai.ico" type="image/x-icon">
 <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -39,11 +39,11 @@
         padding: 15px;
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 7px;
+        gap: 9px;
     }
     .dolar-card {
         background: white;
-        padding: 8px;
+        padding: 7px;
         border-radius: 10px;
         box-shadow: 0 4px 12px rgba(0,0,0,0.08);
         text-align: center;
@@ -56,7 +56,7 @@
     .guion      { font-weight: bold; color: #9a9a9a; }
     .precio     { font-size: 1.2em; font-weight: bold; color: #333; }
     .precio-usd { font-size: 0.85em; color: #888; margin-top: 4px; }
-    .pre-verde  { color: #109011; }
+    .pre-verde  { color: #009900; }
     .pre-rojo   { color: #ff0000; }
     .pre-negro  { color: #404040; }
     .etiqueta   { font-size: 0.9em; color: #666; margin-top: 5px; }
@@ -85,6 +85,7 @@
 <body>
 <div class="container">
     <header><h3>Cotizacion de Monedas y Riesgo Pais (Argentina)</h3>
+        <th>Fuentes: https://dolarapi.com - https://binance.com</th>
     </header>
 
     <div class="cards-container" id="cards-container"></div>
@@ -101,7 +102,7 @@
                 fetch('https://dolarapi.com/v1/cotizaciones/brl'),
                 fetch('https://dolarapi.com/v1/cotizaciones/clp'),
                 fetch('https://dolarapi.com/v1/cotizaciones/uyu'),
-                fetch('https://api.coinlore.net/api/ticker/?id=90,80,58'),
+                fetch('https://api.binance.com/api/v3/ticker/price?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22,%22XRPUSDT%22%5D'),
                 fetch('https://mercados.ambito.com/riesgopais/variacion-ultimo')
             ]);
 
@@ -122,6 +123,7 @@
                     'Blue': 'Dolar Blue',
                     'Bolsa': 'Dolar Bolsa',
                     'Contado con liquidacion': 'Dolar CCL',
+                    'Contado con liquidación': 'Dolar CCL',
                     'Mayorista': 'Dolar Mayorista',
                     'Cripto': 'Dolar Cripto',
                     'Tarjeta': 'Dolar Tarjeta'
@@ -186,7 +188,7 @@
             tarjetaRiesgo.innerHTML = `
                 <h4>Riesgo Pais</h4>
                 <div class="precio">
-                    <span class="pre-negro">${Number(valorRiesgo).toLocaleString('es-AR')}</span>
+                    <span class="pre-rojo">${Number(valorRiesgo).toLocaleString('es-AR')}</span>
                     <span class="pts">Pts</span>
                     <span class="precio-usd ${varClase}" style="font-size: 0.7em; margin-top: 4px;">${varFlecha} ${variacionRiesgo}</span>
                 </div>
@@ -221,11 +223,11 @@
                 contenedor.appendChild(tarjeta);
             });
 
-            // === CRIPTOMONEDAS via CoinLore ===
+            // === CRIPTOMONEDAS via Binance ===
             const criptoInfo = {
-                'BTC': { nombre: 'BTC - Bitcoin', clase: 'btc' },
-                'ETH': { nombre: 'ETH - Ethereum', clase: 'eth' },
-                'XRP': { nombre: 'XRP - Ripple',   clase: 'xrp' }
+                'BTCUSDT': { nombre: 'BTC - Bitcoin', clase: 'btc', decimales: 2 },
+                'ETHUSDT': { nombre: 'ETH - Ethereum', clase: 'eth', decimales: 2 },
+                'XRPUSDT': { nombre: 'XRP - Ripple',   clase: 'xrp', decimales: 4 }
             };
 
             const ahora = new Date().toLocaleString('es-AR', {
@@ -234,19 +236,17 @@
             });
 
             cripto.forEach(coin => {
-                const sym = coin.symbol;
-                const info = criptoInfo[sym];
+                const info = criptoInfo[coin.symbol];
                 if (!info) return;
 
-                const precio = parseFloat(coin.price_usd);
-                const decimales = sym === 'XRP' ? 4 : 2;
+                const precio = parseFloat(coin.price);
 
                 const tarjeta = document.createElement('div');
                 tarjeta.className = `dolar-card ${info.clase}`;
                 tarjeta.innerHTML = `
                     <h4>${info.nombre}</h4>
                     <div class="precio">
-                        <span class="pre-negro">${precio.toLocaleString('es-AR', { minimumFractionDigits: decimales, maximumFractionDigits: decimales })}
+                        <span class="pre-verde">${precio.toLocaleString('es-AR', { minimumFractionDigits: info.decimales, maximumFractionDigits: info.decimales })}
                         <span class="pts">Usd</span></span>
                     </div>
                     <div class="fecha">${ahora}</div>
@@ -261,5 +261,6 @@
     }
     window.onload = obtenerCotizaciones;
 </script>
+
 </body>
 </html>
