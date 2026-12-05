@@ -5,6 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cotizacion de Monedas</title>
+<link rel="shortcut icon" href="sai.ico">
+
 <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -59,6 +61,7 @@
     .pre-verde  { color: #009900; }
     .pre-rojo   { color: #ff0000; }
     .pre-negro  { color: #404040; }
+    .pre-dorado { color: #f79014; }
     .etiqueta   { font-size: 0.9em; color: #666; margin-top: 5px; }
     .fecha      { font-size: 0.8em; color: #888; margin-top: 10px; }
     .error      { color: #ef4444; text-align: center; padding: 40px; }
@@ -188,7 +191,7 @@
             tarjetaRiesgo.innerHTML = `
                 <h4>Riesgo Pais</h4>
                 <div class="precio">
-                    <span class="pre-rojo">${Number(valorRiesgo).toLocaleString('es-AR')}</span>
+                    <span class="pre-negro">${Number(valorRiesgo).toLocaleString('es-AR')}</span>
                     <span class="pts">Pts</span>
                     <span class="precio-usd ${varClase}" style="font-size: 0.7em; margin-top: 4px;">${varFlecha} ${variacionRiesgo}</span>
                 </div>
@@ -246,7 +249,7 @@
                 tarjeta.innerHTML = `
                     <h4>${info.nombre}</h4>
                     <div class="precio">
-                        <span class="pre-verde">${precio.toLocaleString('es-AR', { minimumFractionDigits: info.decimales, maximumFractionDigits: info.decimales })}
+                        <span class="pre-verde">${precio.toLocaleString('es-AR', )}
                         <span class="pts">Usd</span></span>
                     </div>
                     <div class="fecha">${ahora}</div>
