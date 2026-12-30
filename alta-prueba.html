@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAI+ Golden — Alta de Cliente de Prueba</title>
+<link rel="icon" href="/sai/sai.ico" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c9a84c;--dark:#0e0e0e;--dark2:#1a1a1a;--dark3:#242424;--border:#333;--text:#e8e8e8;--muted:#888;--green:#3fae6a;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--dark);color:var(--text);font-family:'Montserrat',sans-serif;font-weight:300}
+  .header{text-align:center;padding:16px 24px 14px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#0a0a0a 0%,var(--dark) 100%);position:relative}
+  .logo{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:600;letter-spacing:.1em;color:var(--gold)}
+  .sub{font-size:.7rem;letter-spacing:.3em;color:lightgray;text-transform:uppercase;margin-top:5px}
+  .main{max-width:480px;margin:40px auto;padding:0 24px}
+  .card{background:var(--dark2);border:1px solid var(--border);border-radius:4px;padding:32px 28px;animation:fi .4s ease both}
+  @keyframes fi{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .card-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--gold);letter-spacing:.1em;text-align:center;margin-bottom:8px}
+  .card-sub{font-size:.65rem;letter-spacing:.2em;color:lightgray;text-transform:uppercase;text-align:center;margin-bottom:26px;line-height:1.5}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:.6rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:5px}
+  .field label .req{color:var(--gold)}
+  .field input, .field select{width:100%;background:var(--dark3);border:1px solid var(--border);color:var(--text);font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:500;padding:6px 12px;border-radius:2px;outline:none;transition:border-color .2s;letter-spacing:.05em}
+  .field input:focus, .field select:focus{border-color:var(--gold)}
+  .field input::placeholder{color:var(--muted);font-weight:300}
+  .seccion-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:var(--gold);letter-spacing:.08em;margin:22px 0 14px;padding-top:16px;border-top:1px solid var(--border)}
+  .fila-doble{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{width:100%;padding:14px;background:var(--gold);border:none;color:#000;font-family:'Montserrat',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;cursor:pointer;border-radius:2px;margin-top:12px;transition:background .2s}
+  .btn:hover{background:#dbb85c}
+  .btn:disabled{background:#444;color:#888;cursor:not-allowed}
+  .msg{margin-top:16px;padding:14px;border-radius:2px;font-size:.75rem;letter-spacing:.05em;text-align:center;display:none}
+  .msg.error{background:#2a0a0a;border:1px solid #ff1744;color:#ff6b6b}
+  .msg.loading{background:var(--dark3);border:1px solid var(--border);color:var(--gold);font-weight:600}
+  .msg.ok{background:#0f2a17;border:1px solid var(--green);color:#7be3a0}
+  .hp-field{position:absolute;left:-9999px;top:-9999px;height:0;width:0;overflow:hidden}
+  .footer{text-align:center;padding:26px;font-size:.7rem;color:lightgray;font-weight:bold;letter-spacing:.2em;text-transform:uppercase;border-top:1px solid var(--border);margin-top:50px}
+  .powered{font-size:.5rem;color:lightgray;letter-spacing:.15em;text-transform:uppercase;margin-top:15px}
+  .powered a{color:lightgray;text-decoration:none}
+  @media(max-width:480px){
+    .logo{font-size:1.2rem}
+    .fila-doble{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">SAI+ Golden - Software Inmobiliario</div>
+  <div class="sub">Alta de un Nuevo Cliente de Prueba</div>
+</div>
+
+<div class="main">
+  <div class="card" id="cardForm">
+    <div class="card-title">PRUEBA GRATUITA 30 D&Iacute;AS</div>
+    <div class="card-sub">Complete todos los datos para activar su acceso sin compromiso de permanencia</div>
+
+    <div class="hp-field" aria-hidden="true">
+      <input type="text" id="website_hp" tabindex="-1" autocomplete="off">
+    </div>
+
+    <div class="seccion-title" style="margin-top:0; padding-top:0; border-top:none;">Datos de la Inmobiliaria</div>
+    <div class="field">
+      <label>Nombre Completo de la Inmobiliaria <span class="req">*</span></label>
+      <input type="text" id="inmobiliaria" placeholder="Ej: LOOF RENTALS REAL ESTATE" maxlength="120" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+    </div>
+    <div class="field">
+      <label>Direcci&oacute;n <span class="req">*</span></label>
+      <input type="text" id="direccion" placeholder="Calle y Nro." maxlength="150" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+    </div>
+    <div class="fila-doble">
+      <div class="field">
+        <label>Ciudad <span class="req">*</span></label>
+        <input type="text" id="ciudad" placeholder="Ciudad" maxlength="80" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+      </div>
+      <div class="field">
+        <label>Pa&iacute;s <span class="req">*</span></label>
+        <input type="text" id="pais" value="ARGENTINA" maxlength="60" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+      </div>
+    </div>
+
+    <div class="seccion-title">Datos del Responsable</div>
+    <div class="field">
+      <label>Nombre y Apellido <span class="req">*</span></label>
+      <input type="text" id="responsable" placeholder="Nombre y Apellido" maxlength="120" style="text-transform:uppercase" oninput="this.value=this.value.toUpperCase()">
+    </div>
+    <div class="field">
+      <label>DNI <span class="req">*</span> (sin puntos)</label>
+      <input type="text" id="dni" placeholder="Ej: 30123456" maxlength="20" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+    </div>
+    <div class="field">
+      <label>Nro. Tel&eacute;fono WhatsApp <span class="req">*</span></label>
+      <input type="tel" id="whatsapp" placeholder="Ej: 341..." maxlength="25">
+    </div>
+    <div class="field">
+      <label>Email <span class="req">*</span></label>
+      <input type="email" id="email" placeholder="correo@ejemplo.com" maxlength="120">
+    </div>
+
+    <button class="btn" id="btnEnviar" onclick="enviarAlta()">Solicitar Alta de Prueba</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card" id="cardOk" style="display:none; text-align:center;">
+    <div class="card-title">&iexcl;Solicitud Registrada!</div>
+    <div class="card-sub">Sus datos fueron recibidos correctamente. En breve nos pondremos en contacto por WhatsApp para habilitar su mes de prueba gratuito.</div>
+    <div class="msg ok" style="display:block;" id="okResumen"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div>SAI+ Golden · Acceso de Prueba 1 Mes</div>
+  <div class="powered">Powered by <a href="https://6925182ce1ad6.site123.me/" target="_blank">SAI+ Golden<br>Software Inmobiliario</a></div>
+</div>
+
+<script>
+const URL_APPS_SCRIPT_ALTA = "https://script.google.com/macros/s/AKfycbzUn56DyJ1PKU_NeKYWFzf7EJ3MblxoPqsvsXq5E9vmQzaNNsFGGoN6JlTIKyoHYhtz/exec";
+
+function mostrarMsg(txt, tipo){
+  const el = document.getElementById('msg');
+  el.textContent = txt;
+  el.className = 'msg ' + tipo;
+  el.style.display = 'block';
+}
+
+async function enviarAlta(){
+  if(document.getElementById('website_hp').value.trim() !== ''){
+    return; // filtro silencioso antispam
+  }
+
+  const inmobiliaria = document.getElementById('inmobiliaria').value.trim();
+  const direccion    = document.getElementById('direccion').value.trim();
+  const ciudad       = document.getElementById('ciudad').value.trim();
+  const pais         = document.getElementById('pais').value.trim() || 'ARGENTINA';
+  const responsable  = document.getElementById('responsable').value.trim();
+  const dni          = document.getElementById('dni').value.trim();
+  const whatsapp     = document.getElementById('whatsapp').value.trim();
+  const email        = document.getElementById('email').value.trim();
+
+  if(!inmobiliaria || !direccion || !ciudad || !pais || !responsable || !dni || !whatsapp || !email){
+    mostrarMsg('Complete todos los campos obligatorios.', 'error');
+    return;
+  }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    mostrarMsg('Ingrese un email válido.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('btnEnviar');
+  btn.disabled = true;
+  mostrarMsg('Registrando alta de prueba... ¡Espere!', 'loading');
+
+  try {
+    const payload = {
+      accion: 'altaPrueba',
+      inmobiliaria,
+      responsable,
+      dni,
+      direccion,
+      ciudad,
+      pais,
+      whatsapp,
+      email
+    };
+
+    const resp = await fetch(URL_APPS_SCRIPT_ALTA, {
+      method: 'POST',
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json();
+
+    if(!data.ok){
+      mostrarMsg(data.mensaje || 'No se pudo registrar el alta.', 'error');
+      btn.disabled = false;
+      return;
+    }
+
+    document.getElementById('cardForm').style.display = 'none';
+    document.getElementById('cardOk').style.display = 'block';
+    document.getElementById('okResumen').textContent =
+      'Cliente: ' + inmobiliaria + ' · Plan: PRUEBA (30 días) · Vence: ' + (data.vencimiento || '');
+  } catch(err) {
+    mostrarMsg('Error de conexión. Verifique su internet e intente nuevamente.', 'error');
+    btn.disabled = false;
+  }
+}
+</script>
+</body>
+</html>
