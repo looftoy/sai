@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAI+ Golden — Alta de Cliente de  Prueba</title>
+<title>SAI+ Golden - Alta de Cliente de Prueba</title>
 <link rel="icon" href="/sai/sai.ico" type="image/x-icon">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -94,7 +94,7 @@
     </div>
     <div class="field">
       <label>Email <span class="req">*</span></label>
-      <input type="email" id="email" placeholder="correo@ejemplo.com" maxlength="120">
+      <input type="email" id="email" placeholder="correo@ejemplo.com" maxlength="120" style="text-transform:lowercase" oninput="this.value=this.value.toLowerCase()">
     </div>
 
     <button class="btn" id="btnEnviar" onclick="enviarAlta()">Solicitar Alta de Prueba</button>
@@ -109,12 +109,18 @@
 </div>
 
 <div class="footer">
-  <div>SAI+ Golden · Acceso a Prueba de 1 Mes</div>
+  <div>SAI+ Golden · Acceso de Prueba 1 Mes</div>
   <div class="powered">Powered by <a href="https://6925182ce1ad6.site123.me/" target="_blank">SAI+ Golden<br>Software Inmobiliario</a></div>
 </div>
 
 <script>
 const URL_APPS_SCRIPT_ALTA = "https://script.google.com/macros/s/AKfycbzUn56DyJ1PKU_NeKYWFzf7EJ3MblxoPqsvsXq5E9vmQzaNNsFGGoN6JlTIKyoHYhtz/exec";
+
+function esc(str){
+  return String(str || '').replace(/[&<>"']/g, function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+  });
+}
 
 function mostrarMsg(txt, tipo){
   const el = document.getElementById('msg');
@@ -135,7 +141,7 @@ async function enviarAlta(){
   const responsable  = document.getElementById('responsable').value.trim();
   const dni          = document.getElementById('dni').value.trim();
   const whatsapp     = document.getElementById('whatsapp').value.trim();
-  const email        = document.getElementById('email').value.trim();
+  const email        = document.getElementById('email').value.trim().toLowerCase();
 
   if(!inmobiliaria || !direccion || !ciudad || !pais || !responsable || !dni || !whatsapp || !email){
     mostrarMsg('Complete todos los campos obligatorios.', 'error');
@@ -177,8 +183,9 @@ async function enviarAlta(){
 
     document.getElementById('cardForm').style.display = 'none';
     document.getElementById('cardOk').style.display = 'block';
-    document.getElementById('okResumen').textContent =
-      'Cliente: ' + inmobiliaria + ' · Plan: PRUEBA (30 días) · Vence: ' + (data.vencimiento || '');
+    document.getElementById('okResumen').innerHTML =
+      'Cliente: ' + esc(inmobiliaria) + '<br>' +
+      'Plan: PRUEBA (30 días) · Vence: ' + esc(data.vencimiento || '');
   } catch(err) {
     mostrarMsg('Error de conexión. Verifique su internet e intente nuevamente.', 'error');
     btn.disabled = false;
