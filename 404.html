@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" type="image/x-icon" href="/sai/sai.ico">
-<title>SAI+</title>
+<title>SAI+ ERROR 404</title>
 </head>
+
 <body>
 <script>
 // ================================================================
@@ -16,15 +17,21 @@
 // (web.html / asesores.html / cupones.html) pasandole el slug por
 // query string, que es lo unico que esos archivos necesitan leer.
 // ================================================================
+
 (function () {
   var partes = window.location.pathname.split('/').filter(Boolean);
-  // partes[0] = nombre del repo/carpeta (ej "sai"), lo salteamos
   var resto = partes.slice(1);
+  var base = '/' + (partes[0] || '') + '/';
+
+  var ultimo = resto.length ? resto[resto.length - 1].toLowerCase() : '';
+  if (ultimo === 'alta-prueba.html' || resto.indexOf('alta-prueba.html') !== -1) {
+    window.location.replace(base + 'alta-prueba.html' + window.location.search);
+    return;
+  }
 
   var archivo = 'web.html';
   var slugPartes = resto;
-  if (resto.length && /\.html?$/i.test(resto[resto.length - 1])) {
-    var ultimo = resto[resto.length - 1].toLowerCase();
+  if (resto.length && /\.html?$/i.test(ultimo)) {
     if (ultimo === 'asesores.html') archivo = 'asesores.html';
     else if (ultimo === 'cupones.html') archivo = 'cupones.html';
     else archivo = 'web.html';
@@ -32,13 +39,12 @@
   }
 
   var slug = (slugPartes[0] || '').trim().toLowerCase();
-  var base = '/' + (partes[0] || '') + '/';
-
   var destino = base + archivo;
   if (slug) destino += '?_slug=' + encodeURIComponent(slug);
 
   window.location.replace(destino);
 })();
 </script>
+
 </body>
 </html>
