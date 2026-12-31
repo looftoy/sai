@@ -186,8 +186,9 @@ async function enviarAlta(){
     document.getElementById('okResumen').innerHTML =
       esc(inmobiliaria) + '<br>' +
       'PRUEBA 30 días · Vence: ' + esc(data.vencimiento || '') + '<br><br>' +
-      'Revise su Email para Descargar y Ejecutar' +
-      'la Instalacion Unicamente desde su PC !!!';
+      'Revise su Email para Descargar y ' +
+      'Ejecutar la Instalacion del Sistema SAI+ ' +
+      'Unicamente desde Su PC de Escritorio !!';
   } catch(err) {
     mostrarMsg('Error de conexión. Verifique su internet e intente nuevamente.', 'error');
     btn.disabled = false;
