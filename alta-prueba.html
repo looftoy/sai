@@ -101,10 +101,10 @@
   </div>
 
   <div class="card" id="cardOk" style="display:none; text-align:center;">
-    <div class="card-title">&iexcl;Solicitud Registrada!</div>
+    <div class="card-title">Solicitud Registrada!</div>
     <div class="card-sub">
-      Le enviamos un <strong>email</strong> con su clave de acceso inicial y el enlace de descarga.<br>
-      <strong>Importante:</strong> la descarga e instalaci&oacute;n de SAI+ se realizan <strong>&uacute;nicamente desde una PC</strong> (no desde celular) abriendo ese correo.
+      Le enviamos un <strong>email</strong> con su usuario y clave de acceso inicial y el enlace de descarga.<br><br>
+      <strong>Importante:</strong> la descarga y la instalaci&oacute;n de SAI+ se realizan <strong>&uacute;nicamente desde una PC abriendo su email recibido !!!</strong>
     </div>
     <div class="msg ok" style="display:block;" id="okResumen"></div>
   </div>
@@ -184,9 +184,10 @@ async function enviarAlta(){
     document.getElementById('cardForm').style.display = 'none';
     document.getElementById('cardOk').style.display = 'block';
     document.getElementById('okResumen').innerHTML =
-      'Cliente: ' + esc(inmobiliaria) + '<br>' +
-      'Plan: PRUEBA (30 días) · Vence: ' + esc(data.vencimiento || '') + '<br>' +
-      'Revise su correo para descargar desde su PC.';
+      esc(inmobiliaria) + '<br>' +
+      'PRUEBA 30 días · Vence: ' + esc(data.vencimiento || '') + '<br><br>' +
+      'Revise su Email para Descargar y Ejecutar' +
+      'la Instalacion Unicamente desde su PC !!!';
   } catch(err) {
     mostrarMsg('Error de conexión. Verifique su internet e intente nuevamente.', 'error');
     btn.disabled = false;
